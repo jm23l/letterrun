@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>레터런</title><link rel="icon" href="images/icon.png">
+<style>
+@font-face {
+  font-family: "Letterrun Title";
+  src: url("fonts/title.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+:root{--paper:#fff4dc;--ink:#203a56;--action:#d63b32;--line:#626b73}
+*{box-sizing:border-box}html{scroll-snap-type:y proximity;scroll-padding-bottom:80px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,sans-serif;word-break:keep-all}section{min-height:100svh;scroll-snap-align:start;display:grid;align-content:center;padding:80px max(6vw,calc((100vw - 1040px)/2)) 112px}h1,h2,h3,p{margin:0 0 16px}h2{font-size:clamp(28px,4vw,56px);line-height:1.25}h3{margin-top:24px}
+.hero {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.hero h1 {
+  font-family: "Letterrun Title", system-ui, sans-serif;
+  font-size: 56px;
+  line-height: 1.1;
+}
+
+.hero p {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.intro{display:grid;grid-template-columns:minmax(180px,320px) 1fr;align-items:center;gap:48px}.intro img{width:100%;max-height:65vh;object-fit:contain}.copy{max-width:720px}a{color:inherit}details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:700}details p{margin:12px 0 0}footer{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:12px 6vw}footer img{width:32px;vertical-align:middle;margin-right:8px}.button{background:var(--action);color:white;font-weight:700;text-decoration:none;padding:8px 20px;border-radius:999px}.caption{font-size:14px}figure{margin:0}@media(max-width:700px){html{scroll-snap-type:none}section{min-height:auto;padding:48px 24px}}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 65svh;
+    gap: 24px;
+  }
+}
+@media (max-width: 700px) {.intro{grid-template-columns:1fr;gap:24px}.intro img{max-height:52svh}section:last-of-type{padding-bottom:110px}}
+.policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 32px;
+  font-size: 14px;
+}
+</style>
+<main>
+<section class="hero" aria-labelledby="game-title">
+  <div>
+    <h1 id="game-title">레터런</h1>
+    <p><strong>편지 줍고, 차를 피해!</strong></p>
+  </div>
+  <img src="images/cover.png" alt="편지와 우체통을 향해 달리는 픽셀 배달원">
+</section>
+<section><p>레터런 실제 플레이 화면</p><p>📮 <strong>레터런</strong>은 차를 피해 우체통까지 편지를 나르는 2D 픽셀 게임입니다.</p><div class="intro"><figure><img src="images/play.png" alt="가방과 배달 수가 표시된 레터런 게임 화면"><figcaption class="caption">레터런 실제 플레이 화면</figcaption></figure><div><h2>한 통 더 주울까, 지금 배달할까?</h2><p>길에 흩어진 편지를 주워 우체통으로 향하세요.</p><p>가방에는 세 통까지 들어가지만, 한 통만 들고도 배달할 수 있어요.</p><p>남은 시간과 다가오는 차를 살피며 마지막 편지까지 전하세요.</p><p>#편지배달　#장애물회피　#픽셀아트</p><a href="mailto:sandmin347@gmail.com">✉️ 문의 메일 보내기</a></div></div></section>
+<section><h2>게임 특징</h2><div class="copy"><h3>✉️ 편지는 세 통까지</h3><p>가방에는 편지가 세 통 들어갑니다. 가방이 차면 다음 목적지는 우체통입니다.</p><h3>🚗 빈 길로 피하기</h3><p>편지를 향해 가는 길로 차가 달려옵니다. 차의 위치를 보고 빈 길로 피하세요.</p><h3>📮 한 통도 배달 가능</h3><p>우체통 앞이라면 가방이 찰 때까지 기다릴 필요가 없습니다. 한 통이라도 먼저 배달하고 다음 편지를 모으세요.</p></div></section>
+<section><h2>자주 묻는 질문</h2>
+<details><summary>어디에서 플레이할 수 있나요?</summary><p>페이지 맨 위의 ‘레터런 플레이하기’를 누르면 브라우저에서 게임이 열립니다.</p></details>
+<details><summary>게임의 목표는 무엇인가요?</summary><p>제한 시간 안에 우체통에 목표 수량만큼 편지를 배달하는 것이 목표입니다.</p></details>
+<details><summary>한 번에 몇 통까지 들 수 있나요?</summary><p>가방에는 최대 세 통까지 담을 수 있습니다.</p></details>
+<details><summary>길에서 편지를 주우면 바로 배달로 인정되나요?</summary><p>주운 편지는 가방에 들어갑니다. 우체통에 가져가면 배달한 편지로 집계됩니다.</p></details>
+<details><summary>우체통에 도착했는데 편지가 한 통뿐이면 어떻게 하나요?</summary><p>한 통도 배달할 수 있습니다. 배달을 마치면 다시 길에서 편지를 모으세요.</p></details>
+<nav class="policy-links" aria-label="정책 문서">
+  <a href="privacy.html">개인정보 처리방침</a>
+  <a href="terms.html">이용약관</a>
+</nav>
+</section></main><footer><b><img src="images/icon.png" alt="">레터런</b><a class="button" href="https://jm23l.github.io/To-Letter/">레터런 플레이하기 ↗</a></footer></html>

@@ -68,6 +68,20 @@
 .flying-letter::before { content:""; position:absolute; width:10px; height:10px; left:3px; top:-5px; transform:rotate(45deg); border:solid #bb473c; border-width:0 2px 2px 0; }
 footer { z-index:3; }
 @media(max-width:760px){ .hero {grid-template-columns:1fr;} .hero .hero-play {margin-top:16px;} }
+
+.street .courier { left:25%; top:48%; width:22%; height:48%; }
+.street .speech { position:absolute; inset:auto auto 80% 3%; max-width:94%; padding:5px 10px; border:2px solid var(--ink); background:#fffbed; font-size:14px; font-weight:700; line-height:1.4; pointer-events:none; }
+.reply-open { margin-top:12px; padding:9px 16px; border:2px solid var(--ink); color:var(--ink); background:#fff4dc;  font-family:inherit; font-size:16px; font-weight:bold; cursor:pointer; }
+.reply-open::before { content:'✉'; margin-right:8px; }
+.reply-sheet { width:min(90vw,380px); box-sizing:border-box; padding:28px; background:#fff9e8; color:var(--ink); border:3px solid var(--ink); box-shadow:6px 6px 0 #182f49; }
+.reply-sheet::backdrop { background:rgba(24,45,62,.55); }
+.reply-sheet h2 { font-size:24px; padding-right:60px; margin:0 0 20px; }
+.reply-sheet .stamp { position:absolute; right:16px; top:20px; border:3px double #863a32; padding:2px 5px; color:#863a32; font-size:14px; transform:rotate(9deg); }
+.reply-sheet p { font-size:17px; line-height:1.8; }
+.reply-sheet .signature { text-align:right; font-size:14px; }
+.reply-sheet button { font:inherit; cursor:pointer; border:0; border-bottom:1px solid; color:var(--ink); background:transparent; padding:6px 0; }
+@media(prefers-reduced-motion:no-preference){.reply-sheet[open]{animation:unfold .26s ease-out}.speech:not([hidden]){animation:unfold .16s ease-out}}
+@keyframes unfold {from{opacity:0;transform:translateY(8px) rotate(-2deg)}to{opacity:1;transform:none}}
 </style>
 <main>
 <section class="hero" aria-labelledby="game-title">
@@ -79,6 +93,8 @@ footer { z-index:3; }
   <figure class="postcard">
     <div class="street">
       <img src="images/cover.png" width="1600" height="900" alt="두 장의 편지와 빨간 우체통을 향해 달리는 배달원">
+      <button type="button" class="courier" aria-label="배달원에게 말 걸기"></button>
+      <span class="speech" aria-hidden="true" hidden></span>
       <button type="button" class="pick pick-a" aria-label="왼쪽 편지 줍기"></button>
       <button type="button" class="pick pick-b" aria-label="오른쪽 편지 줍기"></button>
       <button type="button" class="post" aria-label="우체통에 배달하기"></button>
@@ -86,6 +102,7 @@ footer { z-index:3; }
     <figcaption>
       <div class="counts"><span>가방 <b id="bag">0 / 3</b></span><span>배달 <b id="delivered">0통</b></span></div>
       <p class="hint" id="post-hint" role="status">편지를 눌러 줍고, 빨간 우체통을 눌러 배달해 보세요.</p>
+      <button type="button" class="reply-open" aria-haspopup="dialog" hidden>도착한 답장 열기</button>
     </figcaption>
   </figure>
 </section>
@@ -101,7 +118,14 @@ footer { z-index:3; }
   <a href="privacy.html">개인정보 처리방침</a>
   <a href="terms.html">이용약관</a>
 </nav>
-</section></main><footer><b><img src="images/icon.png" alt="">레터런</b><a class="button" href="https://jm23l.github.io/To-Letter/">레터런 플레이하기 ↗</a></footer><script>
+</section></main><footer><b><img src="images/icon.png" alt="">레터런</b><a class="button" href="https://jm23l.github.io/To-Letter/">레터런 플레이하기 ↗</a></footer>
+<dialog class="reply-sheet" aria-labelledby="reply-title">
+  <span class="stamp">배달 완료</span>
+  <h2 id="reply-title">배달원에게</h2>
+  <p class="message"></p><p class="signature"></p>
+  <form method="dialog"><button>답장 접기</button></form>
+</dialog>
+<script>
 const street = document.querySelector('.street');
 const bag = document.querySelector('#bag');
 const delivered = document.querySelector('#delivered');
@@ -109,6 +133,35 @@ const hint = document.querySelector('#post-hint');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let held = 0;
 let total = 0;
+
+const speech = document.querySelector('.speech');
+const replyButton = document.querySelector('.reply-open');
+const replySheet = document.querySelector('.reply-sheet');
+const replies = [
+  ['기차가 떠나기 전에 동생 편지가 도착했어요. 덕분에 웃으면서 배웅했어요.', '기차역 매표소에서'],
+  ['보내 주신 씨앗을 화분에 심었어요. 싹이 나면 이번엔 제가 편지를 쓸게요.', '골목 꽃집에서'],
+  ['아버지의 빵 레시피를 받았어요. 내일 첫 빵은 배달원 몫으로 남겨 둘게요.', '모퉁이 빵집에서']
+];
+let deliveries = 0;
+let speechTimer;
+function say(text) {
+  clearTimeout(speechTimer);
+  speech.textContent = text;
+  speech.hidden = false;
+  speechTimer = setTimeout(() => { speech.hidden = true; }, 2300);
+}
+replyButton.addEventListener('click', () => {
+  replySheet.showModal();
+});
+function receiveReply() {
+  const [message, sender] = replies[deliveries % replies.length];
+  deliveries++;
+  replySheet.querySelector('.message').textContent = message;
+  replySheet.querySelector('.signature').textContent = sender;
+  replyButton.hidden = false;
+  replyButton.textContent = '도착한 답장 열기 · ' + sender;
+  say('답장이 도착했어요!');
+}
 
 function flyLetter(start, end, delay = 0) {
   if (reducedMotion.matches || !Element.prototype.animate) return;
@@ -134,6 +187,12 @@ function flyLetter(start, end, delay = 0) {
 street.addEventListener('click', event => {
   const target = event.target.closest('button');
   if (!target) return;
+  if (target.classList.contains('courier')) {
+    const line = held === 0 ? '저 앞에 편지 보이죠?' : held === 3 ? '가방이 꽉 찼어요. 우체통으로!' : '한 통 더 담을 자리가 있어요.';
+    say(line);
+    hint.textContent = line;
+    return;
+  }
   if (target.classList.contains('post')) {
     if (!held) {
       hint.textContent = '가방이 비었어요. 길 위의 편지를 먼저 눌러 보세요.';
@@ -142,6 +201,8 @@ street.addEventListener('click', event => {
     for (let i = 0; i < held; i++) flyLetter(bag, target, i * 70);
     total += held;
     hint.textContent = held + '통 배달 완료! 다시 편지를 주울 수 있어요.';
+    receiveReply();
+    hint.textContent = held + '통 배달 완료! 도착한 답장을 열어 보세요.';
     held = 0;
   } else {
     if (held === 3) {
@@ -149,6 +210,7 @@ street.addEventListener('click', event => {
       return;
     }
     held++;
+    say('편지 +1 · 가방 ' + held + '/3');
     flyLetter(target, bag);
     hint.textContent = held === 3 ? '세 통을 모았어요. 이제 우체통을 눌러 보세요.' : '한 통 더 주울까, 지금 배달할까?';
   }

@@ -48,16 +48,48 @@
   margin-top: 32px;
   font-size: 14px;
 }
+
+.hero { grid-template-columns:minmax(0, 0.8fr) minmax(0, 1.4fr); }
+.hero h1 { font-size:clamp(56px,7vw,96px); letter-spacing:-.06em; }
+.hero .hero-play { display:inline-block; margin-top:32px; }
+.postcard { margin:0; border:2px solid var(--ink); background:#fffbef; box-shadow:6px 6px 0 #203a5624; }
+.postcard::before { content:""; display:block; height:8px; background:repeating-linear-gradient(125deg,#203a56 0 12px,#fffbef 12px 22px,#b64539 22px 34px,#fffbef 34px 44px); }
+.street { position:relative; }
+.street img { width:100%; height:auto; aspect-ratio:16/9; }
+.street button { position:absolute; transform:translate(-50%,-50%); min-width:44px; min-height:44px; padding:0; border:0; background:transparent; cursor:pointer; touch-action:manipulation; }
+.pick { width:14%; height:20%; top:58%; }
+.pick-a { left:45%; } .pick-b { left:61%; }
+.post { width:17%; height:39%; left:77%; top:50%; }
+.street button:hover, .street button:focus-visible { outline:2px dashed var(--ink); outline-offset:1px; background:#fff3; }
+.postcard figcaption { border-top:2px solid var(--ink); padding:12px 16px; }
+.postcard .counts { display:flex; justify-content:space-between; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
+.postcard .hint { margin-top:6px; font-size:15px; line-height:1.5; }
+.flying-letter { position:fixed; z-index:4; pointer-events:none; width:22px; height:16px; background:var(--paper); border:2px solid var(--ink); }
+.flying-letter::before { content:""; position:absolute; width:10px; height:10px; left:3px; top:-5px; transform:rotate(45deg); border:solid #bb473c; border-width:0 2px 2px 0; }
+footer { z-index:3; }
+@media(max-width:760px){ .hero {grid-template-columns:1fr;} .hero .hero-play {margin-top:16px;} }
 </style>
 <main>
 <section class="hero" aria-labelledby="game-title">
   <div>
     <h1 id="game-title">레터런</h1>
     <p><strong>편지 줍고, 차를 피해!</strong></p>
+    <a class="button hero-play" href="https://jm23l.github.io/To-Letter/">레터런 플레이하기 ↗</a>
   </div>
-  <img src="images/cover.png" alt="편지와 우체통을 향해 달리는 픽셀 배달원">
+  <figure class="postcard">
+    <div class="street">
+      <img src="images/cover.png" width="1600" height="900" alt="두 장의 편지와 빨간 우체통을 향해 달리는 배달원">
+      <button type="button" class="pick pick-a" aria-label="왼쪽 편지 줍기"></button>
+      <button type="button" class="pick pick-b" aria-label="오른쪽 편지 줍기"></button>
+      <button type="button" class="post" aria-label="우체통에 배달하기"></button>
+    </div>
+    <figcaption>
+      <div class="counts"><span>가방 <b id="bag">0 / 3</b></span><span>배달 <b id="delivered">0통</b></span></div>
+      <p class="hint" id="post-hint" role="status">편지를 눌러 줍고, 빨간 우체통을 눌러 배달해 보세요.</p>
+    </figcaption>
+  </figure>
 </section>
-<section><p>레터런 실제 플레이 화면</p><p>📮 <strong>레터런</strong>은 차를 피해 우체통까지 편지를 나르는 2D 픽셀 게임입니다.</p><div class="intro"><figure><img src="images/play.png" alt="가방과 배달 수가 표시된 레터런 게임 화면"><figcaption class="caption">레터런 실제 플레이 화면</figcaption></figure><div><h2>한 통 더 주울까, 지금 배달할까?</h2><p>길에 흩어진 편지를 주워 우체통으로 향하세요.</p><p>가방에는 세 통까지 들어가지만, 한 통만 들고도 배달할 수 있어요.</p><p>남은 시간과 다가오는 차를 살피며 마지막 편지까지 전하세요.</p><p>#편지배달　#장애물회피　#픽셀아트</p><a href="mailto:sandmin347@gmail.com">✉️ 문의 메일 보내기</a></div></div></section>
+<section><p>📮 <strong>레터런</strong>은 차를 피해 우체통까지 편지를 나르는 2D 픽셀 게임입니다.</p><div class="intro"><figure><img src="images/play.png" alt="가방과 배달 수가 표시된 레터런 게임 화면"><figcaption class="caption">레터런 실제 플레이 화면</figcaption></figure><div><h2>한 통 더 주울까, 지금 배달할까?</h2><p>길에 흩어진 편지를 주워 우체통으로 향하세요.</p><p>가방에는 세 통까지 들어가지만, 한 통만 들고도 배달할 수 있어요.</p><p>남은 시간과 다가오는 차를 살피며 마지막 편지까지 전하세요.</p><p>#편지배달　#장애물회피　#픽셀아트</p><a href="mailto:sandmin347@gmail.com">✉️ 문의 메일 보내기</a></div></div></section>
 <section><h2>게임 특징</h2><div class="copy"><h3>✉️ 편지는 세 통까지</h3><p>가방에는 편지가 세 통 들어갑니다. 가방이 차면 다음 목적지는 우체통입니다.</p><h3>🚗 빈 길로 피하기</h3><p>편지를 향해 가는 길로 차가 달려옵니다. 차의 위치를 보고 빈 길로 피하세요.</p><h3>📮 한 통도 배달 가능</h3><p>우체통 앞이라면 가방이 찰 때까지 기다릴 필요가 없습니다. 한 통이라도 먼저 배달하고 다음 편지를 모으세요.</p></div></section>
 <section><h2>자주 묻는 질문</h2>
 <details><summary>어디에서 플레이할 수 있나요?</summary><p>페이지 맨 위의 ‘레터런 플레이하기’를 누르면 브라우저에서 게임이 열립니다.</p></details>
@@ -69,4 +101,58 @@
   <a href="privacy.html">개인정보 처리방침</a>
   <a href="terms.html">이용약관</a>
 </nav>
-</section></main><footer><b><img src="images/icon.png" alt="">레터런</b><a class="button" href="https://jm23l.github.io/To-Letter/">레터런 플레이하기 ↗</a></footer></html>
+</section></main><footer><b><img src="images/icon.png" alt="">레터런</b><a class="button" href="https://jm23l.github.io/To-Letter/">레터런 플레이하기 ↗</a></footer><script>
+const street = document.querySelector('.street');
+const bag = document.querySelector('#bag');
+const delivered = document.querySelector('#delivered');
+const hint = document.querySelector('#post-hint');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let held = 0;
+let total = 0;
+
+function flyLetter(start, end, delay = 0) {
+  if (reducedMotion.matches || !Element.prototype.animate) return;
+  const from = start.getBoundingClientRect();
+  const to = end.getBoundingClientRect();
+  const x = from.left + from.width / 2;
+  const y = from.top + from.height / 2;
+  const dx = to.left + to.width / 2 - x;
+  const dy = to.top + to.height / 2 - y;
+  const letter = document.createElement('span');
+  letter.className = 'flying-letter';
+  letter.setAttribute('aria-hidden', 'true');
+  letter.style.left = (x - 11) + 'px';
+  letter.style.top = (y - 8) + 'px';
+  document.body.append(letter);
+  const flight = letter.animate([
+    {transform:'translate(0,0) scale(.8)', opacity:0},
+    {transform:'translate(' + dx * .4 + 'px,' + (dy * .4 - 32) + 'px) rotate(-14deg)', opacity:1},
+    {transform:'translate(' + dx + 'px,' + dy + 'px) scale(.6)', opacity:0}
+  ], {duration:480, delay, fill:'both', easing:'ease-out'});
+  flight.finished.then(() => letter.remove(), () => letter.remove());
+}
+street.addEventListener('click', event => {
+  const target = event.target.closest('button');
+  if (!target) return;
+  if (target.classList.contains('post')) {
+    if (!held) {
+      hint.textContent = '가방이 비었어요. 길 위의 편지를 먼저 눌러 보세요.';
+      return;
+    }
+    for (let i = 0; i < held; i++) flyLetter(bag, target, i * 70);
+    total += held;
+    hint.textContent = held + '통 배달 완료! 다시 편지를 주울 수 있어요.';
+    held = 0;
+  } else {
+    if (held === 3) {
+      hint.textContent = '가방이 가득 찼어요. 빨간 우체통을 눌러 배달하세요.';
+      return;
+    }
+    held++;
+    flyLetter(target, bag);
+    hint.textContent = held === 3 ? '세 통을 모았어요. 이제 우체통을 눌러 보세요.' : '한 통 더 주울까, 지금 배달할까?';
+  }
+  bag.textContent = held + ' / 3';
+  delivered.textContent = total + '통';
+});
+</script></html>

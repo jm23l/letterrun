@@ -82,6 +82,51 @@ footer { z-index:3; }
 .reply-sheet button { font:inherit; cursor:pointer; border:0; border-bottom:1px solid; color:var(--ink); background:transparent; padding:6px 0; }
 @media(prefers-reduced-motion:no-preference){.reply-sheet[open]{animation:unfold .26s ease-out}.speech:not([hidden]){animation:unfold .16s ease-out}}
 @keyframes unfold {from{opacity:0;transform:translateY(8px) rotate(-2deg)}to{opacity:1;transform:none}}
+
+.brief { background:#213b52; color:#fff4dc; }
+.brief .intro { gap:clamp(24px,6vw,88px); }
+.brief figure { text-align:center; }
+.brief figure img { display:block; object-fit:contain; max-height:58vh; }
+.brief .caption { padding:8px; }
+.brief-lede { border-bottom:1px solid #a5b6b7; padding-bottom:16px; margin-bottom:32px; }
+.stats { display:flex; gap:clamp(12px,4vw,48px); padding:16px 0; border-block:1px dashed #a5b6b7; }
+.stats dt { font-size:14px; } .stats dd { margin:0; font-size:clamp(17px,2.2vw,26px); font-weight:700; }
+.route-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.route-head span { font-weight:700; white-space:nowrap; }
+.road-board { border:3px solid var(--ink); background:#e8deba; }
+.route-line { display:flex; gap:6px; padding:12px; background:var(--ink); }
+.route-line i { flex:1; height:5px; background:#788594; }
+.route-line i:first-child,.road-board:not([data-step=pickup]) i:nth-child(2),.road-board:is([data-step=delivery],[data-step=done]) i:last-child { background:#ffd34d; }
+.road-scene { position:relative; height:clamp(180px,24vw,240px); overflow:hidden; border-block:12px solid #a0aa80; }
+.lane { position:absolute; inset:12% 0; background:#495667; border-block:5px solid #ddd1ab; }
+.lane::after { content:""; position:absolute; top:49%; width:100%; border-top:3px dashed #ffdb83; }
+.runner { position:absolute; top:68%; left:7%; width:45px; height:52px; transform:translate(-50%,-50%); background-image:url(images/cover.png); background-size:190px auto; background-position:-20px -24px; border:2px solid var(--ink); transition:left .38s,top .28s; image-rendering:pixelated; }
+.parcel,.box,.van { position:absolute; transform:translate(-50%,-50%); }
+.parcel { top:68%; left:24%; color:#ffd67b; font:bold 36px/1 system-ui; }
+.box { top:68%; left:91%; width:29px;height:37px;background:#bd382e;border:3px solid #632c32;border-bottom-width:7px; }
+.box::before { content:"";display:block;margin:7px auto;width:14px;height:4px;background:#ffedc7; }
+.van { top:32%;left:54%;width:54px;height:25px;background:#ffc869;border:3px solid #23384f; box-shadow:0 4px #182a3b; }
+.van::before { content:"";position:absolute;inset:3px 6px 3px 30px;background:#5b92a3; }
+.road-board[data-car=lower] .van { top:68%; }
+.road-board:not([data-step=pickup]) .parcel { visibility:hidden; }
+.road-board[data-step=cross] .runner { left:30%; }
+.road-board[data-step=delivery] .runner { left:76%; }
+.road-board[data-path=upper][data-step=delivery] .runner { top:32%; }
+.road-board[data-step=done] .runner { left:83%; }
+.route-console { padding:clamp(14px,3vw,32px); background:#fff9e9; }
+.route-console p { font-weight:700; }
+#commands { display:flex; flex-wrap:wrap; gap:8px; }
+#commands button { font:inherit;font-weight:700;cursor:pointer;color:#fff4dc;background:var(--ink);padding:8px 16px;border:2px solid var(--ink); }
+#commands button:hover { background:#395773; } #commands button:focus-visible { outline:3px solid #be452c;outline-offset:3px; }
+.inbox { background:#ede1c4; }
+.inbox header { border-bottom:6px double var(--ink); }
+.inbox details { padding:0; background:#fff8e7; border:0;border-bottom:1px solid #a99c81; }
+.inbox summary { list-style:none;padding:16px 20px; }
+.inbox summary::-webkit-details-marker {display:none}
+.inbox summary::before { content:"✉"; margin-right:12px; }
+.inbox details[open] summary::before {content:"▾";}
+.inbox details p {margin:0;padding:0 20px 16px 46px;}
+@media(prefers-reduced-motion:reduce){.runner{transition:none}}
 </style>
 <main>
 <section class="hero" aria-labelledby="game-title">
@@ -106,9 +151,21 @@ footer { z-index:3; }
     </figcaption>
   </figure>
 </section>
-<section><p>📮 <strong>레터런</strong>은 차를 피해 우체통까지 편지를 나르는 2D 픽셀 게임입니다.</p><div class="intro"><figure><img src="images/play.png" alt="가방과 배달 수가 표시된 레터런 게임 화면"><figcaption class="caption">레터런 실제 플레이 화면</figcaption></figure><div><h2>한 통 더 주울까, 지금 배달할까?</h2><p>길에 흩어진 편지를 주워 우체통으로 향하세요.</p><p>가방에는 세 통까지 들어가지만, 한 통만 들고도 배달할 수 있어요.</p><p>남은 시간과 다가오는 차를 살피며 마지막 편지까지 전하세요.</p><p>#편지배달　#장애물회피　#픽셀아트</p><a href="mailto:sandmin347@gmail.com">✉️ 문의 메일 보내기</a></div></div></section>
-<section><h2>게임 특징</h2><div class="copy"><h3>✉️ 편지는 세 통까지</h3><p>가방에는 편지가 세 통 들어갑니다. 가방이 차면 다음 목적지는 우체통입니다.</p><h3>🚗 빈 길로 피하기</h3><p>편지를 향해 가는 길로 차가 달려옵니다. 차의 위치를 보고 빈 길로 피하세요.</p><h3>📮 한 통도 배달 가능</h3><p>우체통 앞이라면 가방이 찰 때까지 기다릴 필요가 없습니다. 한 통이라도 먼저 배달하고 다음 편지를 모으세요.</p></div></section>
-<section><h2>자주 묻는 질문</h2>
+<section class="brief"><p class="brief-lede"> <strong>레터런</strong>은 차를 피해 우체통까지 편지를 나르는 2D 픽셀 게임입니다.</p><div class="intro"><figure><img src="images/play.png" alt="가방과 배달 수가 표시된 레터런 게임 화면"><figcaption class="caption">레터런 실제 플레이 화면</figcaption></figure><div><h2>한 통 더 주울까, 지금 배달할까?</h2><p>길에 흩어진 편지를 주워 우체통으로 향하세요.</p><p>가방에는 세 통까지 들어가지만, 한 통만 들고도 배달할 수 있어요.</p><p>남은 시간과 다가오는 차를 살피며 마지막 편지까지 전하세요.</p><dl class="stats"><div><dt>한 판</dt><dd>약 60초</dd></div><div><dt>가방</dt><dd>최대 3통</dd></div><div><dt>배달</dt><dd>1통부터</dd></div></dl><a href="mailto:sandmin347@gmail.com">✉️ 문의 메일 보내기</a></div></div></section>
+
+<section class="run" aria-labelledby="run-title">
+<div class="route-head"><h2 id="run-title">한 판의 흐름</h2><span id="stage">편지 줍기</span></div>
+<div class="road-board" id="road-board" data-step="pickup">
+  <div class="route-line" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="road-scene" aria-hidden="true"><div class="lane"></div><div class="parcel">✉</div><div class="van"></div><div class="box"></div><div class="runner"></div></div>
+  <div class="route-console"><p id="mission" role="status">편지를 주워 첫 배달을 시작하세요.</p><div id="commands">
+  <button type="button" data-move="pickup">편지 줍기</button>
+  <button type="button" data-move="upper" hidden>위쪽 길</button>
+  <button type="button" data-move="lower" hidden>아래쪽 길</button>
+  <button type="button" data-move="deliver" hidden>우체통에 넣기</button>
+  <button type="button" data-move="again" hidden>다시 배달하기</button></div></div>
+</div></section>
+<section class="inbox"><header><h2>질문 우편함</h2><p>궁금한 편지를 열어 보세요.</p></header>
 <details><summary>어디에서 플레이할 수 있나요?</summary><p>페이지 맨 위의 ‘레터런 플레이하기’를 누르면 브라우저에서 게임이 열립니다.</p></details>
 <details><summary>게임의 목표는 무엇인가요?</summary><p>제한 시간 안에 우체통에 목표 수량만큼 편지를 배달하는 것이 목표입니다.</p></details>
 <details><summary>한 번에 몇 통까지 들 수 있나요?</summary><p>가방에는 최대 세 통까지 담을 수 있습니다.</p></details>
@@ -216,5 +273,42 @@ street.addEventListener('click', event => {
   }
   bag.textContent = held + ' / 3';
   delivered.textContent = total + '통';
+});
+
+const board = document.querySelector('#road-board');
+const mission = document.querySelector('#mission');
+const stageLabel = document.querySelector('#stage');
+const commands = document.querySelector('#commands');
+let carLane = 'upper';
+function setMission(step, label, text, actions) {
+  board.dataset.step = step;
+  stageLabel.textContent = label;
+  mission.textContent = text;
+  for (const button of commands.querySelectorAll('button')) {
+    button.hidden = !actions.includes(button.dataset.move);
+  }
+  commands.querySelector('button:not([hidden])').focus({preventScroll:true});
+}
+commands.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || button.hidden) return;
+  const move = button.dataset.move;
+  if (move === 'pickup') {
+    const laneName = carLane === 'upper' ? '위쪽' : '아래쪽';
+    setMission('cross','빈 길로 피하기',laneName + ' 길에 차가 와요. 어느 쪽으로 갈까요?', ['upper','lower']);
+  } else if (move === 'upper' || move === 'lower') {
+    if (move === carLane) {
+      mission.textContent = '차가 다가와 잠깐 멈췄어요. 반대쪽 길로 피하세요.';
+      return;
+    }
+    board.dataset.path = move;
+    setMission('delivery','우체통 배달','차를 피했어요. 편지 한 통을 우체통에 넣으세요.', ['deliver']);
+  } else if (move === 'deliver') {
+    setMission('done','배달 완료','편지 한 통을 무사히 전했어요!', ['again']);
+  } else if (move === 'again') {
+    carLane = carLane === 'upper' ? 'lower' : 'upper';
+    board.dataset.car = carLane;
+    setMission('pickup','편지 줍기','새 배달이에요. 길 위의 편지를 주워 보세요.', ['pickup']);
+  }
 });
 </script></html>
